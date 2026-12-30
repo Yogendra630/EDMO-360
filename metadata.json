@@ -1,0 +1,6 @@
+{
+  "name": "EDMO 360 Campaign Planner",
+  "description": "Agentic admissions campaign planner for Connected University with human-in-the-loop approvals, compliance checks, role enforcement, audit logging, and offline/Gemini text generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
