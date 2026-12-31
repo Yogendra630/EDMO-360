@@ -23,6 +23,16 @@ npm run build
 NODE_ENV=production npm start
 ```
 
+### Deploy to Vercel
+
+This project includes `vercel.json`, `api/index.ts` (Express mounted as a Vercel Serverless Function), and `@vercel/node` so it deploys directly with zero extra setup:
+
+1. Push the repository to GitHub and import it in [Vercel](https://vercel.com/new) (or run `npx vercel --prod`).
+2. Leave Framework Preset as **Vite** (configured automatically by `vercel.json`).
+3. Optional: add `GEMINI_API_KEY` under **Project Settings → Environment Variables** to enable the Gemini LLM provider; otherwise the app runs cleanly on the offline template generator.
+
+> **Serverless persistence note:** When `VERCEL` is detected and `EDMO_STORE_PATH` is unset, `JsonFileStore` automatically writes to `/tmp/edmo360-store.json` because Vercel's deployment directory is read-only. `/tmp` persists across warm requests in a single instance but resets on cold starts — swap in a hosted database (e.g., Postgres/Redis) for durable multi-instance production data.
+
 ---
 
 ## Architecture Sketch

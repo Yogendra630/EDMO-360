@@ -206,8 +206,11 @@ export function createApp(options: CreateAppOptions = {}): {
   app: Express;
   store: JsonFileStore;
 } {
+  const isVercel = Boolean(process.env.VERCEL);
   const storePath =
-    options.storePath || process.env.EDMO_STORE_PATH || './data/store.json';
+    options.storePath ||
+    process.env.EDMO_STORE_PATH ||
+    (isVercel ? '/tmp/edmo360-store.json' : './data/store.json');
   const store = new JsonFileStore(storePath);
   const { requireAuth, requireMarketingRole } = createAuthMiddleware(store);
 
@@ -216,7 +219,11 @@ export function createApp(options: CreateAppOptions = {}): {
 
   // Public metadata for login switcher and reference dropdowns.
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true, institution: INSTITUTION.name });
+    res.json({
+      ok: true,
+      institution: INSTITUTION.name,
+      storageMode: isVercel && !process.env.EDMO_STORE_PATH && !options.storePath ? 'tmp' : 'file',
+    });
   });
 
   app.get('/api/config', (_req: Request, res: Response) => {
